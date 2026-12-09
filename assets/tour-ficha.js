@@ -13,4 +13,11 @@
   }
   for(const button of document.querySelectorAll('[data-lang]')) button.addEventListener('click', () => language(button.dataset.lang));
   language((requested === 'es' || requested === 'en') ? requested : saved === 'es' ? 'es' : 'en');
+  const source = document.currentScript;
+  if (source?.src) {
+    const helper = document.createElement('script');
+    helper.src = new URL('asesor-tours.js', source.src).href;
+    helper.async = true;
+    document.head.append(helper);
+  }
 })();
