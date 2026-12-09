@@ -473,16 +473,16 @@
       margin:0;
       padding:clamp(14px,2.3vw,28px) clamp(12px,4vw,32px) 0;
       display:grid;
+      grid-template-columns:minmax(0,1fr);
       justify-items:center;
       background:var(--sand);
     }
     .hero-image img{
-      width:auto;
-      height:auto;
-      max-width:100%;
-      max-height:min(52vh,540px);
-      max-height:min(52svh,540px);
-      object-fit:contain;
+      width:min(100%,1480px);
+      height:clamp(230px,47vh,510px);
+      height:clamp(230px,47svh,510px);
+      object-fit:cover;
+      object-position:center 46%;
       border-radius:clamp(9px,2vw,18px);
       box-shadow:var(--shadow);
     }
@@ -502,8 +502,10 @@
     .hero p{color:var(--ink);margin:0 auto 20px;max-width:58ch;font-size:clamp(1rem,1.45vw,1.15rem);}
     header .topbar button:focus-visible{outline-color:var(--ivory);}
     .hero a:focus-visible{outline-color:var(--pine);}
+    @media(max-width:760px){
+      .hero-image img{width:100%;height:auto;aspect-ratio:16 / 10;object-position:center 48%;}
+    }
     @media(max-width:480px){
-      .hero-image img{max-height:min(40vh,340px);max-height:min(40svh,340px);}
       .hero .hero-buttons{gap:9px;}
       .hero .btn{padding:10px 14px;}
     }
