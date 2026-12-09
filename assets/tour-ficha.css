@@ -1,30 +1,20 @@
-:root {
-  --sand:#EEF3FF;
-  --ivory:#FBFCFF;
-  --pine:#0B1948;
-  --clay:#9F145F;
-  --clay-hover:#7D0848;
-  --ink:#151A34;
-  --sage:#E6F6FF;
-  --line:#CDD8F4;
-  --shadow:0 8px 22px rgba(11,25,72,.15);
-}
+:root{color-scheme:dark;--sand:#080F24;--ivory:#142147;--pine:#0C1737;--clay:#AB1767;--clay-hover:#C8237A;--ink:#E2EBFF;--sage:#101C3E;--line:#3A518A;--field-line:#7992C5;--heading:#F8FAFF;--accent:#79E9FF;--button-text:#FFFFFF;--brand-cyan:#16C9F4;--brand-pink:#F33E9F;--brand-gold:#FFC566;--shadow:0 12px 28px rgba(1,5,17,.42);}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
-a{color:var(--pine)}
+a{color:var(--accent)}
 .wrap{width:min(100% - 2rem,59rem);margin:auto}
-header,footer{background:var(--pine);color:var(--ivory)}
+header,footer{background:var(--pine);color:var(--button-text)}
 nav{min-height:4rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.6rem 0}
 nav a{color:inherit;font-weight:700}
 .languages{display:flex;gap:.4rem}
-.languages button,.button{border:1px solid var(--ivory);border-radius:.55rem;padding:.6rem .9rem;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.languages button:is([aria-pressed=true],:hover){color:var(--pine);background:var(--ivory)}
-.button{display:inline-block;text-decoration:none;background:var(--clay);border-color:var(--clay);color:var(--ivory)}
+.languages button,.button{border:1px solid var(--field-line);border-radius:.55rem;padding:.6rem .9rem;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.languages button:is([aria-pressed=true],:hover){color:var(--accent);background:var(--ivory)}
+.button{display:inline-block;text-decoration:none;background:var(--clay);border-color:var(--clay);color:var(--button-text)}
 .button:hover{background:var(--clay-hover);border-color:var(--clay-hover)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--pine);outline-offset:4px}
-header a:focus-visible,header button:focus-visible{outline-color:var(--ivory)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header a:focus-visible,header button:focus-visible{outline-color:var(--button-text)}
 .intro{padding:clamp(1.8rem,5vw,4rem) 0 1rem}
-.kicker,.intro h1,.panel h2,.tour-gallery h2{color:var(--pine)}
+.kicker,.intro h1,.panel h2,.tour-gallery h2{color:var(--accent)}
 .kicker{font-weight:700}
 .intro h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;margin:.2rem 0 .8rem}
 .intro p{max-width:45rem}
@@ -41,7 +31,7 @@ footer{padding:1rem 0}
 .tour-gallery figure{margin:0;border-radius:.85rem;overflow:hidden;background:var(--ivory);border:1px solid var(--line);box-shadow:var(--shadow)}
 .tour-gallery figure a{display:block}
 .tour-gallery figure figcaption a{display:inline}
-.tour-gallery figure > a:focus-visible{outline-color:var(--ivory);outline-offset:-4px}
+.tour-gallery figure > a:focus-visible{outline-color:var(--button-text);outline-offset:-4px}
 .tour-gallery img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;display:block}
 .tour-gallery figcaption{padding:.55rem .75rem;color:var(--ink)}
 @media(max-width:580px){.tour-cover img{aspect-ratio:4 / 3}.tour-gallery-grid{grid-template-columns:1fr}}
@@ -50,12 +40,33 @@ footer{padding:1rem 0}
 /* Trip albums: compact photos, full view via the image links. */
 .tour-album{scroll-margin-top:2rem;margin-top:2.25rem}
 .tour-album-jump{margin:0 0 1rem}
-.tour-album-jump a{color:var(--pine);font-weight:700;text-underline-offset:.22em}
+.tour-album-jump a{color:var(--accent);font-weight:700;text-underline-offset:.22em}
 .tour-album details{margin:1rem 0;padding:.8rem;border:1px solid var(--line);border-radius:.85rem;background:var(--ivory)}
-.tour-album summary{cursor:pointer;color:var(--pine);font-weight:750;padding:.25rem .15rem}
+.tour-album summary{cursor:pointer;color:var(--accent);font-weight:750;padding:.25rem .15rem}
 .tour-album .tour-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.85rem}
 .tour-album img{aspect-ratio:4 / 3}
 @media(max-width:580px){.tour-album .tour-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Keep the gallery and page navigation in the Milemundo brand palette. */
 footer{border-top:3px solid #16C9F4}
+
+.kicker{color:var(--brand-gold)}
+.intro h1,.panel h2,.tour-gallery h2{color:var(--heading)}
+.languages button:is([aria-pressed=true],:hover){background:var(--accent);border-color:var(--accent);color:var(--sand)}
+.button{border-color:#F45CA8}
+.button:hover{border-color:#FF9DCA}
+
+/* Give the tour headings and photo albums different shades of the same palette. */
+body{background:radial-gradient(ellipse at 5% 5%,#163957 0%,transparent 44%),linear-gradient(150deg,#181B42 8%,#32204D 52%,#441B40 100%);}
+header,footer{background:linear-gradient(110deg,#112B4D,#311C56 55%,#471731);}
+header{border-bottom:2px solid #BA67E7;}
+footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,#18C8F3,#8576FE,#F3399B,#FFC566) 1;}
+.panel{background:linear-gradient(145deg,#FFF9FF,#EDEBFF 58%,#E8F9FF);color:#242045;border-color:#C5AEE1;}
+.panel h2{color:#242045;}
+.panel a:not(.button){color:#513283;}
+.panel :is(a,button):focus-visible{outline-color:#6544A3;}
+.button{background:linear-gradient(110deg,#6325AD,#9D1D79 58%,#A61554);}
+.button:hover{background:linear-gradient(110deg,#752AC2,#AE216F 86%);}
+.tour-gallery figure,.tour-album details{background:linear-gradient(150deg,#241E49,#2E214E 55%,#382146);border-color:#715493;}
+.tour-album details:nth-of-type(even){background:linear-gradient(150deg,#193450,#272450 63%,#322148);}
+.tour-album summary{color:#A5F0FF;}

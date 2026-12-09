@@ -1,6 +1,7 @@
 .mm-guide {
-  --mm-pine:#0B1948; --mm-ink:#151A34; --mm-ivory:#FBFCFF;
-  --mm-clay:#9F145F; --mm-clay-hover:#7D0848; --mm-line:#CDD8F4;
+  --mm-pine:var(--pine,#0C1737); --mm-ink:var(--ink,#E2EBFF); --mm-ivory:var(--ivory,#142147);
+  --mm-accent:var(--accent,#79E9FF); --mm-white:var(--button-text,#FFFFFF);
+  --mm-clay:var(--clay,#AB1767); --mm-clay-hover:var(--clay-hover,#C8237A); --mm-line:var(--line,#3A518A);
   position:fixed; z-index:20; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom));
   width:max-content; max-width:calc(100vw - 32px); color:var(--mm-ink); font:1rem/1.45 system-ui,sans-serif;
 }
@@ -8,32 +9,39 @@
 .mm-guide [hidden],.mm-guide[hidden]{display:none!important}
 .mm-guide button,.mm-guide a{font:inherit}
 .mm-guide button{cursor:pointer}
-.mm-guide button:focus-visible,.mm-guide a:focus-visible{outline:3px solid var(--mm-clay);outline-offset:3px}
+.mm-guide button:focus-visible,.mm-guide a:focus-visible{outline:3px solid var(--mm-accent);outline-offset:3px}
 .mm-guide-panel {
   position:absolute; right:0; bottom:calc(100% + 10px); width:min(380px,calc(100vw - 32px));
   max-height:min(485px,calc(100vh - 106px)); max-height:min(485px,calc(100dvh - 106px));
   overflow:auto; overscroll-behavior:contain; background:var(--mm-ivory); border:1px solid var(--mm-line);
   border-radius:18px; box-shadow:0 15px 40px #0B19483B;
 }
-.mm-guide-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--mm-pine);color:var(--mm-ivory);}
+.mm-guide-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--mm-pine);color:var(--mm-white);}
 .mm-guide-header h2{font-size:1rem;line-height:1.25;margin:0}
 .mm-guide-header button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:1.65rem}
-.mm-guide-header button:focus-visible{outline-color:var(--mm-ivory);outline-offset:-4px}
+.mm-guide-header button:focus-visible{outline-color:var(--mm-white);outline-offset:-4px}
 .mm-guide-body{display:grid;gap:10px;padding:15px}
 .mm-guide-body p{margin:0}
 .mm-guide-body .mm-guide-note{font-size:.83rem}
 .mm-guide-actions{display:grid;gap:8px}
 .mm-guide-actions button,.mm-guide-actions a{
-  background:var(--mm-ivory);color:var(--mm-pine);padding:9px 11px;min-height:44px;display:flex;
+  background:var(--mm-ivory);color:var(--mm-accent);padding:9px 11px;min-height:44px;display:flex;
   align-items:center;border:1px solid var(--mm-line);border-radius:9px;font-weight:650;text-align:left;text-decoration:none;
 }
-.mm-guide-actions button:hover,.mm-guide-actions a:hover{border-color:var(--mm-pine);background:#E6F6FF}
+.mm-guide-actions button:hover,.mm-guide-actions a:hover{border-color:var(--mm-accent);background:#26376A}
 .mm-guide .mm-guide-launch{
   display:flex;align-items:center;gap:8px;min-height:47px;padding:9px 15px;border-radius:999px;
-  border:2px solid var(--mm-ivory);background:var(--mm-clay);color:var(--mm-ivory);
+  border:2px solid #F45CA8;background:var(--mm-clay);color:var(--mm-white);
   font-weight:750;box-shadow:0 4px 20px #0B194843;margin-left:auto;
 }
 .mm-guide .mm-guide-launch:hover{background:var(--mm-clay-hover)}
 @media(max-width:480px){.mm-guide{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}.mm-guide-panel{width:min(380px,calc(100vw - 20px))}}
 
 .mm-guide-header{border-bottom:2px solid #16C9F4}
+
+.mm-guide-panel{background:linear-gradient(160deg,#221D47,#311B4B);border-color:#9270B0;}
+.mm-guide-header{background:linear-gradient(105deg,#183760,#492761 57%,#642049);border-bottom:2px solid #D86DE0;}
+.mm-guide-actions button,.mm-guide-actions a{background:#30244E;border-color:#79589C;color:#ACEFFF;}
+.mm-guide-actions button:hover,.mm-guide-actions a:hover{background:#412D67;border-color:#ACEFFF;}
+.mm-guide .mm-guide-launch{background:linear-gradient(105deg,#6325AD,#9D1D79 58%,#A61554);}
+.mm-guide .mm-guide-launch:hover{background:linear-gradient(110deg,#752AC2,#AE216F 86%);}
