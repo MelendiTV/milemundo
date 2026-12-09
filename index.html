@@ -425,10 +425,8 @@
     }
     .hero-image img{
       width:min(100%,1600px);
-      height:clamp(240px,55vh,560px);
-      height:clamp(240px,55svh,560px);
-      object-fit:cover;
-      object-position:center 46%;
+      height:auto;
+      object-fit:contain;
       border-radius:clamp(9px,2vw,18px);
       box-shadow:var(--shadow);
     }
@@ -447,9 +445,6 @@
     }
     .hero p{color:var(--ink);margin:0 auto 20px;max-width:58ch;font-size:clamp(1rem,1.45vw,1.15rem);}
     .hero a:focus-visible{outline-color:var(--pine);}
-    @media(max-width:760px){
-      .hero-image img{width:100%;height:auto;aspect-ratio:16 / 10;object-position:center 48%;}
-    }
     @media(max-width:480px){
       .hero .hero-buttons{gap:9px;}
       .hero .btn{padding:10px 14px;}
