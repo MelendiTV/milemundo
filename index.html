@@ -50,15 +50,6 @@
     }
 
      
-     header{
-  background:
-    linear-gradient(rgba(18,39,32,.34), rgba(18,39,32,.60)),
-    url('./assets/milemundo-portada.webp') center/cover no-repeat;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
 
     .topbar{
       display:flex;
@@ -98,37 +89,9 @@
       color:var(--pine);
     }
 
-    .hero{
-      flex:1;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:110px 20px 70px;
-    }
 
-    .hero-content{
-      max-width:900px;
-      background:rgba(18,39,32,.92);
-      padding:40px 25px;
-      border-radius:18px;
-      box-shadow:var(--shadow);
 
-    }
 
-    .hero h1{
-      font-size:3rem;
-      margin-bottom:20px;
-      color:var(--ivory);
-      line-height:1.2;
-    }
-
-    .hero p{
-      font-size:1.2rem;
-      max-width:760px;
-      margin:0 auto 30px;
-      color:var(--ivory);
-    }
 
     .hero-buttons{
       display:flex;
@@ -325,17 +288,8 @@
     }
 
     @media (max-width: 900px){
-      .hero{
-        padding:100px 18px 60px;
-      }
 
-      .hero-content{
 
-      }
-
-      .hero h1{
-        font-size:2.3rem;
-      }
 
       .about-box{
         grid-template-columns:1fr;
@@ -347,42 +301,13 @@
     }
 
   @media (max-width: 768px){
-  header{
-    background:
-      linear-gradient(180deg, rgba(18,39,32,.16), var(--pine) 76%),
-      url('./assets/milemundo-portada.webp') center top/100% auto no-repeat;
-    background-color:var(--pine);
-    min-height:100svh;
-  }
       .topbar{
         padding:15px 18px;
       }
 
-      .hero{
-        align-items:flex-end;
-        padding:40px 15px 55px;
-      }
 
-      .hero-content{
-        width:100%;
-        max-width:100%;
-        padding:24px 16px;
-        transform:translateY(0);
-        margin-top:0;
-        background:rgba(18,39,32,.94);
-      }
 
-      .hero h1{
-        font-size:1.9rem;
-        line-height:1.25;
-        margin-bottom:16px;
-      }
 
-      .hero p{
-        font-size:0.98rem;
-        line-height:1.7;
-        margin-bottom:22px;
-      }
 
       .hero-buttons{
         flex-direction:column;
@@ -475,22 +400,9 @@
         padding:10px 14px;
       }
 
-      .hero{
-        padding:30px 14px 45px;
-      }
 
-      .hero-content{
 
-        padding:22px 14px;
-      }
 
-      .hero h1{
-        font-size:1.65rem;
-      }
-
-      .hero p{
-        font-size:0.92rem;
-      }
 
       .section-title{
         font-size:1.6rem;
@@ -512,21 +424,9 @@
     }
 
     @media (max-width: 420px){
-      .hero{
-        padding:25px 12px 38px;
-      }
 
-      .hero-content{
 
-      }
 
-      .hero h1{
-        font-size:1.48rem;
-      }
-
-      .hero p{
-        font-size:0.9rem;
-      }
 
       .logo{
         font-size:1.45rem;
@@ -567,11 +467,46 @@
     .tour-request input:focus-visible,.tour-request select:focus-visible{outline:3px solid var(--pine);outline-offset:3px;}
     @media(max-width:480px){.tour-request{grid-template-columns:1fr;}}
   
-    .hero .btn-primary{background:transparent;border:2px solid var(--ivory);color:var(--ivory);}
-    .hero .btn-primary:hover{background:var(--ivory);color:var(--pine);}
-    .hero .btn-secondary{background:var(--clay);border-color:var(--clay);color:var(--ivory);}
-    .hero .btn-secondary:hover{background:var(--clay-hover);border-color:var(--clay-hover);}
     header a:focus-visible,header button:focus-visible{outline-color:var(--ivory);}
+
+    .hero-image{
+      margin:0;
+      padding:clamp(14px,2.3vw,28px) clamp(12px,4vw,32px) 0;
+      display:grid;
+      justify-items:center;
+      background:var(--sand);
+    }
+    .hero-image img{
+      width:auto;
+      height:auto;
+      max-width:100%;
+      max-height:min(52vh,540px);
+      max-height:min(52svh,540px);
+      object-fit:contain;
+      border-radius:clamp(9px,2vw,18px);
+      box-shadow:var(--shadow);
+    }
+    .hero{
+      background:var(--sand);
+      text-align:center;
+      padding:clamp(22px,3.75vw,46px) 18px clamp(26px,4vw,50px);
+      border-bottom:1px solid var(--line);
+    }
+    .hero-content{max-width:760px;margin:0 auto;}
+    .hero h1{
+      color:var(--pine);
+      font-size:clamp(1.75rem,4.3vw,3.35rem);
+      line-height:1.14;
+      margin:0 0 10px;
+    }
+    .hero p{color:var(--ink);margin:0 auto 20px;max-width:58ch;font-size:clamp(1rem,1.45vw,1.15rem);}
+    header .topbar button:focus-visible{outline-color:var(--ivory);}
+    .hero a:focus-visible{outline-color:var(--pine);}
+    @media(max-width:480px){
+      .hero-image img{max-height:min(40vh,340px);max-height:min(40svh,340px);}
+      .hero .hero-buttons{gap:9px;}
+      .hero .btn{padding:10px 14px;}
+    }
 </style>
 </head>
 <body>
@@ -586,26 +521,23 @@
       </div>
     </div>
 
+    <figure class="hero-image">
+      <img src="./assets/milemundo-portada.webp" width="1536" height="1024" fetchpriority="high"
+           alt="Milemundo collage of Las Vegas and desert landscapes"
+           data-alt-en="Milemundo collage of Las Vegas and desert landscapes"
+           data-alt-es="Collage de Milemundo con Las Vegas y paisajes del desierto">
+    </figure>
+
     <div class="hero">
       <div class="hero-content">
-        <h1 data-en="Las Vegas Tours & Custom Adventures"
-            data-es="Tours y Aventuras Personalizadas en Las Vegas">
-          Las Vegas Tours & Custom Adventures
-        </h1>
-
-        <p data-en="Discover Las Vegas your way. We offer private and custom experiences including hotels, the Grand Canyon, Hoover Dam, desert views, scenic spots, and unforgettable adventures."
-           data-es="Descubre Las Vegas a tu manera. Ofrecemos experiencias privadas y personalizadas incluyendo hoteles, el Gran Cañón, la Presa Hoover, vistas del desierto, lugares panorámicos y aventuras inolvidables.">
-          Discover Las Vegas your way. We offer private and custom experiences including hotels, the Grand Canyon, Hoover Dam, desert views, scenic spots, and unforgettable adventures.
+        <h1 data-en="Private Tours from Las Vegas" data-es="Tours privados desde Las Vegas">Private Tours from Las Vegas</h1>
+        <p data-en="Grand Canyon, Hoover Dam, the Strip, or an itinerary made for your group."
+           data-es="Gran Cañón, Presa Hoover, el Strip o una ruta hecha para tu grupo.">
+          Grand Canyon, Hoover Dam, the Strip, or an itinerary made for your group.
         </p>
-
         <div class="hero-buttons">
-          <a href="#tours" class="btn btn-primary"
-             data-en="View Tours"
-             data-es="Ver Tours">View Tours</a>
-
-          <a href="#contact" class="btn btn-secondary"
-             data-en="Check Availability"
-             data-es="Consultar disponibilidad">Check Availability</a>
+          <a href="#tours" class="btn btn-secondary" data-en="View Tours" data-es="Ver tours">View Tours</a>
+          <a href="#contact" class="btn btn-primary" data-en="Check Availability" data-es="Consultar disponibilidad">Check Availability</a>
         </div>
       </div>
     </div>
