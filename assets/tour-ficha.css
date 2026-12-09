@@ -45,3 +45,14 @@ footer{padding:1rem 0}
 .tour-gallery img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;display:block}
 .tour-gallery figcaption{padding:.55rem .75rem;color:var(--ink)}
 @media(max-width:580px){.tour-cover img{aspect-ratio:4 / 3}.tour-gallery-grid{grid-template-columns:1fr}}
+
+
+/* Trip albums: compact photos, full view via the image links. */
+.tour-album{scroll-margin-top:2rem;margin-top:2.25rem}
+.tour-album-jump{margin:0 0 1rem}
+.tour-album-jump a{color:var(--pine);font-weight:700;text-underline-offset:.22em}
+.tour-album details{margin:1rem 0;padding:.8rem;border:1px solid var(--line);border-radius:.85rem;background:var(--ivory)}
+.tour-album summary{cursor:pointer;color:var(--pine);font-weight:750;padding:.25rem .15rem}
+.tour-album .tour-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.85rem}
+.tour-album img{aspect-ratio:4 / 3}
+@media(max-width:580px){.tour-album .tour-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
