@@ -86,3 +86,28 @@ footer{border:0;}
 .button,.button:hover{background:var(--aurora-button);border-color:#F2DBFF;color:#171533;}
 .button:hover{box-shadow:0 0 1.05rem #C78FE96B;}
 body :is(a,button,summary):focus-visible{outline-color:#ABF3FF;}
+
+
+.tour-facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.tour-facts dl div{border:1px solid var(--aurora-line);padding:.72rem .8rem;border-radius:.65rem;background:#161E39}
+.tour-facts dt{color:var(--aurora-cyan);font-weight:750}
+.tour-facts dd{margin:.15rem 0 0;color:var(--aurora-sub)}
+.tour-quote-note,.tour-inquiry-note{font-size:.9rem;color:var(--aurora-sub)}
+.tour-fast-inquiry{border-top:1px solid var(--aurora-line);margin-top:1rem;padding-top:1rem}
+.tour-fast-inquiry h3,.tour-fast-inquiry p{margin:0 0 .65rem}
+.tour-fast-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.75rem 0}
+.tour-fast-fields label{display:grid;gap:.25rem;font-weight:700;min-width:0}
+.tour-fast-fields input{max-width:100%;min-width:0;min-height:44px;padding:.5rem .6rem;border:1px solid var(--aurora-line);border-radius:.55rem;background:#121A31;color:var(--aurora-ink);font:inherit;color-scheme:dark}
+.tour-fast-inquiry .tour-inquiry-note{margin:.6rem 0 0}
+.tour-lightbox{width:min(56rem,calc(100% - 1.25rem));max-width:none;max-height:calc(100% - 1.25rem);margin:auto;padding:clamp(.65rem,2vw,1rem);border:1px solid var(--aurora-line);border-radius:1rem;background:#0B1226;color:var(--aurora-ink);overflow:auto;text-align:center}
+.tour-lightbox::backdrop{background:#050816DD}
+.tour-lightbox-top,.tour-lightbox-controls{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+.tour-lightbox h2{font-size:1rem;margin:0;text-align:left}
+.tour-lightbox button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--aurora-line);border-radius:.6rem;background:#1C2A4D;color:var(--aurora-ink);font:1.65rem/1 system-ui;cursor:pointer}
+.tour-lightbox button:hover{background:#314577}
+.tour-lightbox .viewer-photo{width:100%;height:auto;max-height:min(68vh,48rem);max-height:min(68dvh,48rem);object-fit:contain;display:block;margin:.4rem auto;border-radius:.55rem}
+.tour-lightbox .viewer-photo[hidden]{display:none}
+.viewer-caption,.viewer-credits{margin:.35rem 0 0;font-size:.88rem}
+.viewer-credits{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}
+.viewer-credits a{color:var(--aurora-cyan)}
+@media(max-width:460px){.tour-facts dl{grid-template-columns:1fr}.tour-fast-fields{grid-template-columns:1fr}}
