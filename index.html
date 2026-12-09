@@ -531,6 +531,7 @@
       html{scroll-behavior:auto;}
       .btn,.lang-btn,.card{transition:none;}
     }
+    .catalog-more{ margin-top:32px; }
     .tour-inquiry{ margin-top:12px; }
     .tour-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;margin:24px auto;max-width:620px;}
     .tour-request[hidden], #request-fallback[hidden]{display:none;}
@@ -616,6 +617,7 @@
              data-es="Perfecto para aventuras de día completo, fotografía y experiencias únicas fuera de Las Vegas.">
             Perfect for full-day adventures, photography, and unique experiences outside Las Vegas.
           </p>
+          <a href="./tours/gran-canon/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
           <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="grand-canyon"
                data-en="Ask about Grand Canyon" data-es="Consultar por Gran Cañón">Ask about Grand Canyon</a>
         </div>
@@ -625,20 +627,21 @@
         <img src="./assets/presa-hoover.webp" loading="lazy" decoding="async" alt="Hoover Dam" data-alt-en="Hoover Dam" data-alt-es="Presa Hoover">
 
         <div class="about-text">
-          <h2 data-en="Hoover Dam Tour"
-              data-es="Tour Presa Hoover">
-            Hoover Dam Tour
+          <h2 data-en="Hoover Dam + Seven Magic Mountains + Red Rock"
+              data-es="Presa Hoover + Seven Magic Mountains + Red Rock">
+            Hoover Dam + Seven Magic Mountains + Red Rock
           </h2>
 
-          <p data-en="Visit the famous Hoover Dam and enjoy a scenic route filled with history, engineering marvels, and beautiful views of the Colorado River."
-             data-es="Visita la famosa Presa Hoover y disfruta de una ruta escénica llena de historia, ingeniería impresionante y hermosas vistas del río Colorado.">
-            Visit the famous Hoover Dam and enjoy a scenic route filled with history, engineering marvels, and beautiful views of the Colorado River.
+          <p data-en="Three stops on one trip from Las Vegas: Hoover Dam, the Seven Magic Mountains art installation, and the landscape of Red Rock Canyon."
+             data-es="Tres paradas en una excursión desde Las Vegas: la Presa Hoover, la instalación de arte Seven Magic Mountains y el paisaje de Red Rock Canyon.">
+            Three stops on one trip from Las Vegas: Hoover Dam, the Seven Magic Mountains art installation, and the landscape of Red Rock Canyon.
           </p>
 
-          <p data-en="A relaxing and informative experience just minutes away from Las Vegas."
-             data-es="Una experiencia relajante e informativa a solo minutos de Las Vegas.">
-            A relaxing and informative experience just minutes away from Las Vegas.
+          <p data-en="Ask about stop order, timing, and included admission before you book."
+             data-es="Consulta el orden de las paradas, la duración y las entradas incluidas antes de reservar.">
+            Ask about stop order, timing, and included admission before you book.
           </p>
+          <a href="./tours/hoover-dam-seven-magic-mountains-red-rock/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
           <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="hoover-dam"
                data-en="Ask about Hoover Dam" data-es="Consultar por Presa Hoover">Ask about Hoover Dam</a>
         </div>
@@ -686,6 +689,26 @@
                data-en="Ask about a custom trip" data-es="Consultar por un tour a medida">Ask about a custom trip</a>
           </div>
         </div>
+      </div>
+      <div class="cards catalog-more">
+        <article class="card"><div class="card-content">
+          <h3  data-en="Antelope Canyon + Horseshoe Bend" data-es="Antelope Canyon + Horseshoe Bend">Antelope Canyon + Horseshoe Bend</h3>
+          <p  data-en="A trip combining two Arizona landmarks: Antelope Canyon and the Horseshoe Bend overlook." data-es="Una excursión que reúne dos paisajes de Arizona: Antelope Canyon y el mirador de Horseshoe Bend.">A trip combining two Arizona landmarks: Antelope Canyon and the Horseshoe Bend overlook.</p>
+          <a href="./tours/antelope-canyon-horseshoe-bend/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="antelope" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+        </div></article>
+        <article class="card"><div class="card-content">
+          <h3  data-en="Lee Canyon Trip" data-es="Excursión a Lee Canyon">Lee Canyon Trip</h3>
+          <p  data-en="A mountain outing for visitors interested in snow and the scenery at Lee Canyon." data-es="Una salida a la montaña para quienes disfrutan de la nieve y del paisaje de Lee Canyon.">A mountain outing for visitors interested in snow and the scenery at Lee Canyon.</p>
+          <a href="./tours/lee-canyon/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="lee-canyon" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+        </div></article>
+        <article class="card"><div class="card-content">
+          <h3  data-en="Las Vegas Night Tour" data-es="Tour nocturno en Las Vegas">Las Vegas Night Tour</h3>
+          <p  data-en="A nighttime tour of iconic Las Vegas hotels and landmarks, with stops for photos and video." data-es="Recorrido nocturno por hoteles y lugares emblemáticos de Las Vegas, con paradas para fotos y video.">A nighttime tour of iconic Las Vegas hotels and landmarks, with stops for photos and video.</p>
+          <a href="./tours/las-vegas-nocturno/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="night-tour" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+        </div></article>
       </div>
     </div>
   </section>
@@ -758,7 +781,10 @@
             <select id="request-tour" required>
               <option value="" selected disabled data-en="Choose a tour" data-es="Elige un tour">Choose a tour</option>
               <option value="grand-canyon" data-en="Grand Canyon" data-es="Gran Cañón">Grand Canyon</option>
-              <option value="hoover-dam" data-en="Hoover Dam" data-es="Presa Hoover">Hoover Dam</option>
+              <option value="hoover-dam" data-en="Hoover Dam + Seven Magic Mountains + Red Rock" data-es="Presa Hoover + Seven Magic Mountains + Red Rock">Hoover Dam + Seven Magic Mountains + Red Rock</option>
+              <option value="antelope" data-en="Antelope Canyon + Horseshoe Bend" data-es="Antelope Canyon + Horseshoe Bend">Antelope Canyon + Horseshoe Bend</option>
+              <option value="lee-canyon" data-en="Lee Canyon Trip" data-es="Excursión a Lee Canyon">Lee Canyon Trip</option>
+              <option value="night-tour" data-en="Las Vegas Night Tour" data-es="Tour nocturno en Las Vegas">Las Vegas Night Tour</option>
               <option value="las-vegas-hotels" data-en="Las Vegas Strip hotel tour" data-es="Recorrido por hoteles del Strip">Las Vegas Strip hotel tour</option>
               <option value="custom" data-en="Custom private trip" data-es="Tour privado a medida">Custom private trip</option>
             </select>
@@ -861,6 +887,10 @@
       const size = document.getElementById('request-size');
       const area = document.getElementById('request-area');
 
+      const incoming = new URLSearchParams(window.location.search).get('tour');
+      if (Array.from(tour.options).some(option => option.value && option.value === incoming)){
+        tour.value = incoming;
+      }
       date.min = lasVegasDate();
       for (const link of document.querySelectorAll('[data-tour]')){
         link.addEventListener('click', () => { tour.value = link.dataset.tour; });
@@ -887,6 +917,8 @@
       try { savedLang = localStorage.getItem('milemundo_lang') || 'en'; } catch {}
       const buttons = document.querySelectorAll('.lang-btn');
 
+      const incomingLanguage = new URLSearchParams(window.location.search).get('lang');
+      if (incomingLanguage === 'es' || incomingLanguage === 'en') savedLang = incomingLanguage;
       if(savedLang === 'es'){
         setLanguage('es', buttons[1]);
       } else {
