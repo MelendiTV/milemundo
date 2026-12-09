@@ -1,3 +1,4 @@
+@import url("./aurora.css");
 :root{color-scheme:dark;--sand:#080F24;--ivory:#142147;--pine:#0C1737;--clay:#AB1767;--clay-hover:#C8237A;--ink:#E2EBFF;--sage:#101C3E;--line:#3A518A;--field-line:#7992C5;--heading:#F8FAFF;--accent:#79E9FF;--button-text:#FFFFFF;--brand-cyan:#16C9F4;--brand-pink:#F33E9F;--brand-gold:#FFC566;--shadow:0 12px 28px rgba(1,5,17,.42);}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
@@ -70,3 +71,18 @@ footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,#18C8
 .tour-gallery figure,.tour-album details{background:linear-gradient(150deg,#241E49,#2E214E 55%,#382146);border-color:#715493;}
 .tour-album details:nth-of-type(even){background:linear-gradient(150deg,#193450,#272450 63%,#322148);}
 .tour-album summary{color:#A5F0FF;}
+
+/* Let the aurora remain visible around the content, not behind individual words. */
+body{background:transparent;color:var(--aurora-sub)}
+header,footer{background:linear-gradient(120deg,rgba(13,24,52,.52),rgba(46,23,61,.40));color:var(--aurora-ink);border-color:transparent;}
+footer{border:0;}
+.kicker{color:var(--aurora-gold)}
+.intro h1,.panel h2,.tour-gallery h2{color:var(--aurora-ink)}
+.panel,.tour-gallery figure,.tour-album details,.tour-album details:nth-of-type(even){
+  color:var(--aurora-ink);background:var(--aurora-glass);border-color:var(--aurora-line);
+}
+.panel a:not(.button),.tour-gallery a,.tour-album-jump a,.tour-album summary{color:var(--aurora-cyan);}
+.tour-gallery figcaption{color:var(--aurora-sub);}
+.button,.button:hover{background:var(--aurora-button);border-color:#F2DBFF;color:#171533;}
+.button:hover{box-shadow:0 0 1.05rem #C78FE96B;}
+body :is(a,button,summary):focus-visible{outline-color:#ABF3FF;}

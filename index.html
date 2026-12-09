@@ -6,6 +6,7 @@
   <title>Milemundo | Las Vegas Tours & Adventures</title>
   <meta name="description" content="Private tours and adventures in Las Vegas, the Grand Canyon, Hoover Dam, hotels, desert experiences, and custom trips." />
 
+  <link rel="stylesheet" href="./assets/aurora.css">
   <style>
     :root{color-scheme:dark;--sand:#080F24;--ivory:#142147;--pine:#0C1737;--clay:#AB1767;--clay-hover:#C8237A;--ink:#E2EBFF;--sage:#101C3E;--line:#3A518A;--field-line:#7992C5;--heading:#F8FAFF;--accent:#79E9FF;--button-text:#FFFFFF;--brand-cyan:#16C9F4;--brand-pink:#F33E9F;--brand-gold:#FFC566;--shadow:0 12px 28px rgba(1,5,17,.42);}
 
@@ -569,6 +570,42 @@
     .hero .host-jump{background:transparent;color:#F0CFFF;border:2px solid #BF85E8;}
     .hero .host-jump:hover{background:#F0CFFF;color:#251538;}
     @media(max-width:730px){.host-layout{grid-template-columns:1fr;}.host-photo{max-width:26rem;}.host-copy .btn{width:100%;}}
+  
+    /* The same aurora flows behind every section, not separate color blocks. */
+    body{background:transparent;color:var(--aurora-ink);}
+    .hero-language,.hero-image,.hero,#tours,.about,.host-profile,.contact,footer{
+      background:transparent;
+    }
+    .hero-language{border-bottom:0;}
+    footer{border:0;color:var(--aurora-sub);background:linear-gradient(180deg,transparent,rgba(7,10,28,.65));}
+    #tours :is(.section-title,.card h3),.host-copy h2,.contact-box h2,.about-text h2,.hero h1{color:var(--aurora-ink);}
+    #tours :is(.section-subtitle,.card p),.about-text p,.hero p,.host-copy p,.contact-box p{color:var(--aurora-sub);}
+    #tours .card,#tours .card:nth-child(n) .card-content,
+    .about .service-item,.about .service-item:nth-child(n),.contact-box{
+      color:var(--aurora-ink);background:var(--aurora-glass);border-color:var(--aurora-line);
+    }
+    #tours .card:nth-child(n) .card-content{background:transparent;border-image:var(--aurora-edge) 1;}
+    #tours .card,.contact-box,.host-photo{box-shadow:0 15px 32px #0508195E;}
+    .host-copy{padding:clamp(1rem,4vw,2.1rem);border-radius:1.25rem;border:1px solid var(--aurora-line);background:var(--aurora-glass);}
+    .host-copy .host-kicker,.price,.contact-info a{color:var(--aurora-gold);}
+    .host-copy .host-role{color:var(--aurora-cyan);}
+    .hero .btn-secondary,#tours .btn-secondary,.contact .btn-secondary,.hero .host-jump{
+      background:rgba(12,20,49,.75);border-color:#8ACDED;color:var(--aurora-cyan);
+    }
+    .hero .host-jump{border-color:#BE95EE;color:#F1D6FF;}
+    .hero .btn-secondary:hover,#tours .btn-secondary:hover,.contact .btn-secondary:hover,.hero .host-jump:hover{
+      background:#CFEEFF;border-color:#CFEEFF;color:#131934;
+    }
+    .btn-primary,.btn-primary:hover,.tour-request .btn-primary{
+      background:var(--aurora-button);color:#171533;border:1px solid #F2DBFF;
+    }
+    .btn-primary:hover{box-shadow:0 0 1.05rem #C78FE96B;}
+    .contact-box :is(label,h2){color:var(--aurora-ink);}
+    .tour-request input,.tour-request select{
+      color-scheme:dark;background:#152039;border-color:#9CAED4;color:var(--aurora-ink);
+    }
+    .tour-request :is(input,select)::placeholder{color:#B6C3E6;}
+    body :is(a,button,input,select):focus-visible{outline-color:#ABF3FF;}
   </style>
   <script defer src="./assets/asesor-tours.js"></script>
 </head>

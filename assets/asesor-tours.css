@@ -45,3 +45,9 @@
 .mm-guide-actions button:hover,.mm-guide-actions a:hover{background:#412D67;border-color:#ACEFFF;}
 .mm-guide .mm-guide-launch{background:linear-gradient(105deg,#6325AD,#9D1D79 58%,#A61554);}
 .mm-guide .mm-guide-launch:hover{background:linear-gradient(110deg,#752AC2,#AE216F 86%);}
+
+.mm-guide-panel{background:var(--aurora-glass);border-color:var(--aurora-line);}
+.mm-guide-header{background:linear-gradient(115deg,#16345D,#42275F 58%,#652456);border-bottom:2px solid #D792F2;}
+.mm-guide-actions button,.mm-guide-actions a{background:#272650;color:var(--aurora-cyan);border-color:#8376B7;}
+.mm-guide-actions button:hover,.mm-guide-actions a:hover{background:#3A3269;color:var(--aurora-cyan);}
+.mm-guide .mm-guide-launch,.mm-guide .mm-guide-launch:hover{background:var(--aurora-button);color:#171533;border-color:#F2DBFF;}
