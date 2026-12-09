@@ -1,6 +1,6 @@
 .mm-guide {
-  --mm-pine:#234238; --mm-ink:#252B27; --mm-ivory:#FFFDF8;
-  --mm-clay:#A34730; --mm-clay-hover:#863724; --mm-line:#D9CDBD;
+  --mm-pine:#0B1948; --mm-ink:#151A34; --mm-ivory:#FBFCFF;
+  --mm-clay:#9F145F; --mm-clay-hover:#7D0848; --mm-line:#CDD8F4;
   position:fixed; z-index:20; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom));
   width:max-content; max-width:calc(100vw - 32px); color:var(--mm-ink); font:1rem/1.45 system-ui,sans-serif;
 }
@@ -13,7 +13,7 @@
   position:absolute; right:0; bottom:calc(100% + 10px); width:min(380px,calc(100vw - 32px));
   max-height:min(485px,calc(100vh - 106px)); max-height:min(485px,calc(100dvh - 106px));
   overflow:auto; overscroll-behavior:contain; background:var(--mm-ivory); border:1px solid var(--mm-line);
-  border-radius:18px; box-shadow:0 15px 40px #14282034;
+  border-radius:18px; box-shadow:0 15px 40px #0B19483B;
 }
 .mm-guide-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--mm-pine);color:var(--mm-ivory);}
 .mm-guide-header h2{font-size:1rem;line-height:1.25;margin:0}
@@ -27,11 +27,13 @@
   background:var(--mm-ivory);color:var(--mm-pine);padding:9px 11px;min-height:44px;display:flex;
   align-items:center;border:1px solid var(--mm-line);border-radius:9px;font-weight:650;text-align:left;text-decoration:none;
 }
-.mm-guide-actions button:hover,.mm-guide-actions a:hover{border-color:var(--mm-pine);background:#E7EEE8}
+.mm-guide-actions button:hover,.mm-guide-actions a:hover{border-color:var(--mm-pine);background:#E6F6FF}
 .mm-guide .mm-guide-launch{
   display:flex;align-items:center;gap:8px;min-height:47px;padding:9px 15px;border-radius:999px;
   border:2px solid var(--mm-ivory);background:var(--mm-clay);color:var(--mm-ivory);
-  font-weight:750;box-shadow:0 4px 20px #14282037;margin-left:auto;
+  font-weight:750;box-shadow:0 4px 20px #0B194843;margin-left:auto;
 }
 .mm-guide .mm-guide-launch:hover{background:var(--mm-clay-hover)}
 @media(max-width:480px){.mm-guide{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}.mm-guide-panel{width:min(380px,calc(100vw - 20px))}}
+
+.mm-guide-header{border-bottom:2px solid #16C9F4}

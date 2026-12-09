@@ -1,13 +1,13 @@
 :root {
-  --sand:#F6EFE4;
-  --ivory:#FFFDF8;
-  --pine:#234238;
-  --clay:#A34730;
-  --clay-hover:#863724;
-  --ink:#252B27;
-  --sage:#E7EEE8;
-  --line:#D9CDBD;
-  --shadow:0 8px 22px rgba(35,66,56,.12);
+  --sand:#EEF3FF;
+  --ivory:#FBFCFF;
+  --pine:#0B1948;
+  --clay:#9F145F;
+  --clay-hover:#7D0848;
+  --ink:#151A34;
+  --sage:#E6F6FF;
+  --line:#CDD8F4;
+  --shadow:0 8px 22px rgba(11,25,72,.15);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
@@ -56,3 +56,6 @@ footer{padding:1rem 0}
 .tour-album .tour-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.85rem}
 .tour-album img{aspect-ratio:4 / 3}
 @media(max-width:580px){.tour-album .tour-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the gallery and page navigation in the Milemundo brand palette. */
+footer{border-top:3px solid #16C9F4}

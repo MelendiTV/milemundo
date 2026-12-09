@@ -8,16 +8,16 @@
 
   <style>
     :root{
-      --sand:#F6EFE4;
-      --ivory:#FFFDF8;
-      --pine:#234238;
-      --clay:#A34730;
-      --clay-hover:#863724;
-      --ink:#252B27;
-      --sage:#E7EEE8;
-      --line:#D9CDBD;
-      --field-line:#827468;
-      --shadow:0 8px 22px rgba(35,66,56,.12);
+      --sand:#EEF3FF;
+      --ivory:#FBFCFF;
+      --pine:#0B1948;
+      --clay:#9F145F;
+      --clay-hover:#7D0848;
+      --ink:#151A34;
+      --sage:#E6F6FF;
+      --line:#CDD8F4;
+      --field-line:#68729A;
+      --shadow:0 8px 22px rgba(11,25,72,.15);
     }
 
     *{
@@ -466,7 +466,35 @@
     .hero-language .lang-btn:is(:hover,[aria-pressed="true"]){background:var(--pine);color:var(--ivory);}
     .hero-language .lang-btn:focus-visible{outline:3px solid var(--clay);outline-offset:2px;}
     @media(max-width:480px){.hero-language .lang-btn{min-height:44px;}}
-</style>
+
+    /* Milemundo: midnight blue, cyan, magenta and gold from the illustrated logo. */
+    :root {
+      --brand-cyan:#16C9F4;
+      --brand-pink:#E31E86;
+      --brand-gold:#FFB950;
+      --night-text:#EDF4FF;
+    }
+    .about {
+      background:radial-gradient(ellipse at 88% 12%, #32144F 0%, transparent 41%),
+                 radial-gradient(ellipse at 2% 85%, #113671 0%, transparent 46%),
+                 var(--pine);
+      color:var(--night-text);
+    }
+    .about-box img{
+      height:auto;min-height:0;aspect-ratio:1;object-fit:contain;
+      border:1px solid #5473A7;background:#000;
+      box-shadow:0 15px 36px rgba(3,8,32,.46);
+    }
+    .about-text h2{color:var(--night-text);}
+    .about-text h2::after{
+      content:"";display:block;width:4.5rem;height:.22rem;margin-top:.65rem;border-radius:1rem;
+      background:linear-gradient(90deg,var(--brand-cyan),var(--brand-pink),var(--brand-gold));
+    }
+    .about-text p{color:#E0ECFF;}
+    .about .service-item{background:#182A62;border-color:#6886C0;color:var(--night-text);}
+    footer{border-top:3px solid var(--brand-cyan);}
+
+  </style>
   <script defer src="./assets/asesor-tours.js"></script>
 </head>
 <body>
@@ -598,10 +626,10 @@
     </div>
   </section>
 
-  <section class="about">
+  <section class="about" id="por-que-milemundo">
     <div class="container">
       <div class="about-box">
-        <img src="./assets/milemundo-logo.webp" loading="lazy" decoding="async" alt="Milemundo Logo">
+        <img src="./assets/milemundo-logo-neon.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Milemundo, Tours y Aventuras" data-alt-en="Milemundo Tours and Adventures logo" data-alt-es="Logo de Milemundo, Tours y Aventuras">
 
         <div class="about-text">
           <h2 data-en="Why Choose Milemundo?"
