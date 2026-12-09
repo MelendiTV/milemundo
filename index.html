@@ -531,6 +531,20 @@
       html{scroll-behavior:auto;}
       .btn,.lang-btn,.card{transition:none;}
     }
+    .tour-inquiry{ margin-top:12px; }
+    .tour-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;margin:24px auto;max-width:620px;}
+    .tour-request[hidden], #request-fallback[hidden]{display:none;}
+    .tour-request label{display:grid;gap:6px;font-weight:bold;color:#fff5e8;min-width:0;}
+    .tour-request .request-wide{grid-column:1 / -1;}
+    .tour-request input,.tour-request select{
+      width:100%;min-width:0;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid #d8c3a5;
+      background:#fff8ee;color:#2d2115;font:inherit;
+    }
+    .tour-request .btn{font-family:inherit;font-size:1rem;cursor:pointer;}
+    .tour-request .btn-primary{border:2px solid transparent;background:#795735;}
+    .tour-request .btn-primary:hover{background:#68482b;}
+    .tour-request input:focus-visible,.tour-request select:focus-visible{outline:3px solid #f0dfc5;outline-offset:3px;}
+    @media(max-width:480px){.tour-request{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -602,6 +616,8 @@
              data-es="Perfecto para aventuras de día completo, fotografía y experiencias únicas fuera de Las Vegas.">
             Perfect for full-day adventures, photography, and unique experiences outside Las Vegas.
           </p>
+          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="grand-canyon"
+               data-en="Ask about Grand Canyon" data-es="Consultar por Gran Cañón">Ask about Grand Canyon</a>
         </div>
       </div>
 
@@ -623,6 +639,8 @@
              data-es="Una experiencia relajante e informativa a solo minutos de Las Vegas.">
             A relaxing and informative experience just minutes away from Las Vegas.
           </p>
+          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="hoover-dam"
+               data-en="Ask about Hoover Dam" data-es="Consultar por Presa Hoover">Ask about Hoover Dam</a>
         </div>
       </div>
 
@@ -643,6 +661,8 @@
                  data-es="Horarios flexibles">
               Flexible schedules
             </div>
+          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="las-vegas-hotels"
+               data-en="Ask about the Strip tour" data-es="Consultar por el recorrido del Strip">Ask about the Strip tour</a>
           </div>
         </div>
 
@@ -662,6 +682,8 @@
                  data-es="Hecho para tu grupo">
               Made for your group
             </div>
+          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="custom"
+               data-en="Ask about a custom trip" data-es="Consultar por un tour a medida">Ask about a custom trip</a>
           </div>
         </div>
       </div>
@@ -725,12 +747,45 @@
           Ready to plan your next Las Vegas adventure? Contact us today and let us create the perfect experience for you.
         </p>
 
-        <p data-en="Your tour is confirmed only after we reply."
-           data-es="Tu tour se confirma cuando te respondamos.">
-          Your tour is confirmed only after we reply.
+        <p data-en="Ask about availability and price. A request isn't a reservation and no payment is taken here."
+           data-es="Consulta disponibilidad y precio. La solicitud no es una reserva y aquí no se cobra.">
+          Ask about availability and price. A request isn't a reservation and no payment is taken here.
         </p>
 
-        <div class="hero-buttons">
+        <form id="tour-request" class="tour-request" aria-describedby="request-help" action="#contact" hidden>
+          <label class="request-wide">
+            <span data-en="Which tour?" data-es="¿Qué tour quieres?">Which tour?</span>
+            <select id="request-tour" required>
+              <option value="" selected disabled data-en="Choose a tour" data-es="Elige un tour">Choose a tour</option>
+              <option value="grand-canyon" data-en="Grand Canyon" data-es="Gran Cañón">Grand Canyon</option>
+              <option value="hoover-dam" data-en="Hoover Dam" data-es="Presa Hoover">Hoover Dam</option>
+              <option value="las-vegas-hotels" data-en="Las Vegas Strip hotel tour" data-es="Recorrido por hoteles del Strip">Las Vegas Strip hotel tour</option>
+              <option value="custom" data-en="Custom private trip" data-es="Tour privado a medida">Custom private trip</option>
+            </select>
+          </label>
+          <label>
+            <span data-en="Preferred date (Las Vegas)" data-es="Fecha deseada (Las Vegas)">Preferred date (Las Vegas)</span>
+            <input id="request-date" type="date" required>
+          </label>
+          <label>
+            <span data-en="Number of people" data-es="Número de personas">Number of people</span>
+            <input id="request-size" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+          <label class="request-wide">
+            <span data-en="Hotel or pickup area (optional)" data-es="Hotel o zona de recogida (opcional)">Hotel or pickup area (optional)</span>
+            <input id="request-area" type="text" maxlength="100">
+          </label>
+          <p id="request-help" class="request-wide" data-en="Review and send the prepared message in WhatsApp or your email app."
+             data-es="Revisa y envía el mensaje preparado en WhatsApp o en tu aplicación de correo.">
+            Review and send the prepared message in WhatsApp or your email app.
+          </p>
+          <div class="hero-buttons request-wide">
+            <button type="submit" value="whatsapp" class="btn btn-primary" data-en="Continue to WhatsApp" data-es="Continuar a WhatsApp">Continue to WhatsApp</button>
+            <button type="submit" value="email" class="btn btn-secondary" data-en="Continue by email" data-es="Continuar por correo">Continue by email</button>
+          </div>
+        </form>
+
+        <div class="hero-buttons" id="request-fallback">
           <a class="btn btn-primary" href="https://wa.me/17026659598?text=Hi%2C%20Milemundo.%20I%20would%20like%20to%20check%20availability.%20Tour%3A%20__.%20Date%3A%20__.%20Group%20size%3A%20__.%20Hotel%20or%20area%3A%20__."
              data-href-en="https://wa.me/17026659598?text=Hi%2C%20Milemundo.%20I%20would%20like%20to%20check%20availability.%20Tour%3A%20__.%20Date%3A%20__.%20Group%20size%3A%20__.%20Hotel%20or%20area%3A%20__."
              data-href-es="https://wa.me/17026659598?text=Hola%2C%20Milemundo.%20Quisiera%20consultar%20disponibilidad.%20Tour%3A%20__.%20Fecha%3A%20__.%20Personas%3A%20__.%20Hotel%20o%20zona%3A%20__."
@@ -776,6 +831,57 @@
       try { localStorage.setItem('milemundo_lang', lang); } catch {}
     }
 
+    function lasVegasDate(now = new Date()){
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now);
+      const part = key => parts.find(item => item.type === key).value;
+      return [part('year'), part('month'), part('day')].join('-');
+    }
+
+    function requestLink(channel, lang, {tour, date, people, area}){
+      const es = lang === 'es';
+      const lines = es
+        ? ['Hola, Milemundo. Quisiera consultar disponibilidad y precio.', 'Tour: ' + tour, 'Fecha (Las Vegas): ' + date, 'Personas: ' + people]
+        : ['Hi, Milemundo. I would like to check availability and price.', 'Tour: ' + tour, 'Date (Las Vegas): ' + date, 'Group size: ' + people];
+      if (area) lines.push((es ? 'Hotel o zona: ' : 'Hotel or area: ') + area);
+      const text = encodeURIComponent(lines.join('\n'));
+      if (channel === 'email'){
+        const subject = encodeURIComponent(es ? 'Consulta de tour: ' + tour : 'Tour inquiry: ' + tour);
+        return 'mailto:tours@milemundo.com?subject=' + subject + '&body=' + text;
+      }
+      return 'https://wa.me/17026659598?text=' + text;
+    }
+
+    function setupTourRequest(){
+      const form = document.getElementById('tour-request');
+      const fallback = document.getElementById('request-fallback');
+      const tour = document.getElementById('request-tour');
+      const date = document.getElementById('request-date');
+      const size = document.getElementById('request-size');
+      const area = document.getElementById('request-area');
+
+      date.min = lasVegasDate();
+      for (const link of document.querySelectorAll('[data-tour]')){
+        link.addEventListener('click', () => { tour.value = link.dataset.tour; });
+      }
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        date.min = lasVegasDate();
+        if (!form.reportValidity()) return;
+        const lang = document.documentElement.lang;
+        const request = {
+          tour: tour.selectedOptions[0].textContent.trim(),
+          date: date.value,
+          people: size.value,
+          area: area.value.trim()
+        };
+        window.location.assign(requestLink(event.submitter?.value, lang, request));
+      });
+      form.hidden = false;
+      fallback.hidden = true;
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       let savedLang = 'en';
       try { savedLang = localStorage.getItem('milemundo_lang') || 'en'; } catch {}
@@ -786,6 +892,7 @@
       } else {
         setLanguage('en', buttons[0]);
       }
+      setupTourRequest();
     });
   </script>
 
