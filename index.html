@@ -550,6 +550,25 @@
     }
     .tour-request :is(input,select)::placeholder{color:#665479;}
     footer{background:linear-gradient(110deg,#112B4D,#311C56 49%,#471731);border-top:3px solid transparent;border-image:var(--spectrum) 1;}
+  
+    .host-profile{
+      color:#222044;
+      background:radial-gradient(ellipse at 9% 0%,#D8F6FF,transparent 54%),
+                 linear-gradient(128deg,#F2F0FF 10%,#FBE5F3 76%,#FFF0D4);
+    }
+    .host-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center;}
+    .host-photo{margin:0;max-width:30rem;width:100%;justify-self:center;overflow:hidden;border-radius:1.25rem;
+      border:3px solid transparent;background:linear-gradient(#241334,#241334) padding-box,
+      linear-gradient(135deg,#13BDDF,#905DE5,#ED449D,#FFC566) border-box;box-shadow:0 14px 35px #33144226;}
+    .host-photo img{display:block;width:100%;height:auto;}
+    .host-copy .host-kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#72316F;font-weight:800;margin:0 0 .45rem;}
+    .host-copy h2{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;color:#22183E;margin:0 0 .45rem;}
+    .host-copy .host-role{font-size:clamp(1.05rem,2vw,1.3rem);color:#614096;font-weight:750;margin:0 0 1.15rem;}
+    .host-copy p{margin:0 0 1rem;max-width:56ch;}
+    .host-copy a:focus-visible{outline-color:#6544A3;}
+    .hero .host-jump{background:transparent;color:#F0CFFF;border:2px solid #BF85E8;}
+    .hero .host-jump:hover{background:#F0CFFF;color:#251538;}
+    @media(max-width:730px){.host-layout{grid-template-columns:1fr;}.host-photo{max-width:26rem;}.host-copy .btn{width:100%;}}
   </style>
   <script defer src="./assets/asesor-tours.js"></script>
 </head>
@@ -579,6 +598,7 @@
         </p>
         <div class="hero-buttons">
           <a href="#tours" class="btn btn-secondary" data-en="View Tours" data-es="Ver tours">View Tours</a>
+          <a href="#conoceme" class="btn host-jump" data-en="Meet Milena" data-es="Conóceme">Meet Milena</a>
           <a href="#contact" class="btn btn-primary" data-en="Check Availability" data-es="Consultar disponibilidad">Check Availability</a>
         </div>
       </div>
@@ -721,6 +741,20 @@
                  data-es="Aventuras Panorámicas">Scenic Adventures</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="host-profile" id="conoceme" aria-labelledby="host-heading">
+    <div class="container host-layout">
+      <figure class="host-photo"><img src="./assets/milena-anfitriona.webp" width="1000" height="995" loading="lazy" decoding="async" alt="Milena Salazar by the Welcome to Las Vegas sign" data-alt-en="Milena Salazar by the Welcome to Las Vegas sign" data-alt-es="Milena Salazar junto al letrero de bienvenida a Las Vegas"></figure>
+      <div class="host-copy">
+        <p class="host-kicker" data-en="Meet your host" data-es="Conóceme">Meet your host</p>
+        <h2 id="host-heading" data-en="I'm Milena Salazar" data-es="Soy Milena Salazar">I'm Milena Salazar</h2>
+        <p class="host-role" data-en="Your host and guide in Las Vegas" data-es="Tu anfitriona y guía en Las Vegas">Your host and guide in Las Vegas</p>
+        <p data-en="I'm Venezuelan American, and I love connecting with travelers from different cultures. Through Milemundo, I share a side of Las Vegas that goes beyond the Strip, from the lights of the city to the quiet of the desert." data-es="Soy venezolana y estadounidense, y me encanta conectar con viajeros de distintas culturas. Con Milemundo quiero mostrarte que Las Vegas es mucho más que el Strip: de las luces de la ciudad a la calma del desierto.">I'm Venezuelan American, and I love connecting with travelers from different cultures. Through Milemundo, I share a side of Las Vegas that goes beyond the Strip, from the lights of the city to the quiet of the desert.</p>
+        <p data-en="For me, traveling is a chance to step out of your routine and discover something new at your own pace. Tell me what you'd like to experience, and we'll find a tour that suits you and your group." data-es="Para mí, viajar es una oportunidad de salir de la rutina y descubrir algo nuevo a tu ritmo. Cuéntame qué te gustaría vivir y buscamos un tour que encaje contigo y con tu grupo.">For me, traveling is a chance to step out of your routine and discover something new at your own pace. Tell me what you'd like to experience, and we'll find a tour that suits you and your group.</p>
+        <a href="#contact" class="btn btn-primary" data-en="Tell me about your trip" data-es="Cuéntame qué viaje tienes en mente">Tell me about your trip</a>
       </div>
     </div>
   </section>
