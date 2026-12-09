@@ -7,6 +7,19 @@
   <meta name="description" content="Private tours and adventures in Las Vegas, the Grand Canyon, Hoover Dam, hotels, desert experiences, and custom trips." />
 
   <style>
+    :root{
+      --sand:#F6EFE4;
+      --ivory:#FFFDF8;
+      --pine:#234238;
+      --clay:#A34730;
+      --clay-hover:#863724;
+      --ink:#252B27;
+      --sage:#E7EEE8;
+      --line:#D9CDBD;
+      --field-line:#827468;
+      --shadow:0 8px 22px rgba(35,66,56,.12);
+    }
+
     *{
       margin:0;
       padding:0;
@@ -19,8 +32,8 @@
 
     body{
       font-family:Arial,sans-serif;
-      background:#3f4a2c;
-      color:#f5f1e8;
+      background:var(--sand);
+      color:var(--ink);
       line-height:1.6;
       overflow-x:hidden;
     }
@@ -39,7 +52,7 @@
      
      header{
   background:
-    linear-gradient(rgba(52,38,24,0.70), rgba(52,38,24,0.70)),
+    linear-gradient(rgba(18,39,32,.34), rgba(18,39,32,.60)),
     url('./assets/milemundo-portada.webp') center/cover no-repeat;
   min-height:100vh;
   display:flex;
@@ -52,7 +65,7 @@
       justify-content:space-between;
       align-items:center;
       padding:20px 30px;
-      background:rgba(42,30,18,0.45);
+      background:var(--pine);
       backdrop-filter:blur(4px);
     }
 
@@ -60,7 +73,7 @@
       font-size:2rem;
       font-weight:bold;
       letter-spacing:2px;
-      color:#d8c3a5;
+      color:var(--ivory);
     }
 
     .lang-switch{
@@ -69,9 +82,9 @@
     }
 
     .lang-btn{
-      border:none;
-      background:#8a6a43;
-      color:#fff;
+      border:1px solid var(--ivory);
+      background:transparent;
+      color:var(--ivory);
       padding:10px 16px;
       border-radius:8px;
       cursor:pointer;
@@ -81,8 +94,8 @@
 
     .lang-btn:hover,
     .lang-btn.active{
-      background:#c29b6b;
-      color:#2d2115;
+      background:var(--ivory);
+      color:var(--pine);
     }
 
     .hero{
@@ -96,17 +109,17 @@
 
     .hero-content{
       max-width:900px;
-      background:rgba(34,24,15,0.38);
+      background:rgba(18,39,32,.92);
       padding:40px 25px;
       border-radius:18px;
-      box-shadow:0 8px 25px rgba(0,0,0,0.3);
+      box-shadow:var(--shadow);
 
     }
 
     .hero h1{
       font-size:3rem;
       margin-bottom:20px;
-      color:#f0dfc5;
+      color:var(--ivory);
       line-height:1.2;
     }
 
@@ -114,7 +127,7 @@
       font-size:1.2rem;
       max-width:760px;
       margin:0 auto 30px;
-      color:#f8f4ed;
+      color:var(--ivory);
     }
 
     .hero-buttons{
@@ -133,23 +146,23 @@
     }
 
     .btn-primary{
-      background:#8a6a43;
-      color:#fff;
+      background:var(--clay);
+      color:var(--ivory);
     }
 
     .btn-primary:hover{
-      background:#a98355;
+      background:var(--clay-hover);
     }
 
     .btn-secondary{
       background:transparent;
-      border:2px solid #d8c3a5;
-      color:#fff;
+      border:2px solid var(--pine);
+      color:var(--pine);
     }
 
     .btn-secondary:hover{
-      background:#d8c3a5;
-      color:#2d2115;
+      background:var(--pine);
+      color:var(--ivory);
     }
 
     section{
@@ -166,7 +179,7 @@
       text-align:center;
       font-size:2.2rem;
       margin-bottom:15px;
-      color:#f0dfc5;
+      color:var(--pine);
       line-height:1.2;
     }
 
@@ -174,7 +187,7 @@
       text-align:center;
       max-width:800px;
       margin:0 auto 45px;
-      color:#efe4d4;
+      color:var(--ink);
     }
 
     .cards{
@@ -184,10 +197,10 @@
     }
 
     .card{
-      background:#5a442d;
+      background:var(--ivory);
       border-radius:18px;
       overflow:hidden;
-      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      box-shadow:var(--shadow);border:1px solid var(--line);
       transition:0.3s;
     }
 
@@ -208,25 +221,25 @@
 
     .card h3{
       margin-bottom:12px;
-      color:#f5dfbf;
+      color:var(--pine);
       font-size:1.35rem;
       line-height:1.3;
     }
 
     .card p{
-      color:#f7efe3;
+      color:var(--ink);
       margin-bottom:18px;
       font-size:0.98rem;
     }
 
     .price{
-      color:#d8c3a5;
+      color:var(--pine);
       font-weight:bold;
       font-size:1.05rem;
     }
 
     .about{
-      background:#4b3724;
+      background:var(--sage);
     }
 
     .about-box{
@@ -243,19 +256,19 @@
       object-fit:cover;
       display:block;
       border-radius:20px;
-      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      box-shadow:var(--shadow);
     }
 
     .about-text h2{
       font-size:2.2rem;
       margin-bottom:20px;
-      color:#f2dfc3;
+      color:var(--pine);
       line-height:1.2;
     }
 
     .about-text p{
       margin-bottom:18px;
-      color:#f8f1e5;
+      color:var(--ink);
       font-size:1.05rem;
     }
 
@@ -267,45 +280,45 @@
     }
 
     .service-item{
-      background:#6d5336;
+      background:var(--ivory);border:1px solid var(--line);
       padding:18px;
       border-radius:12px;
       text-align:center;
       font-weight:bold;
-      color:#fff5e8;
+      color:var(--pine);
     }
 
     .contact{
-      background:#2f2419;
+      background:var(--sage);
     }
 
     .contact-box{
       max-width:850px;
       margin:auto;
-      background:#5a442d;
+      background:var(--ivory);
       padding:35px 25px;
       border-radius:18px;
-      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      box-shadow:var(--shadow);border:1px solid var(--line);
       text-align:center;
     }
 
     .contact-box p{
       margin-bottom:15px;
-      color:#fff3e0;
+      color:var(--ink);
       font-size:1.05rem;
     }
 
     .contact-info{
       font-size:1.1rem;
       font-weight:bold;
-      color:#f0dfc5;
+      color:var(--pine);
       margin-top:15px;
       word-break:break-word;
     }
 
     footer{
-      background:#21170f;
-      color:#d6c3a8;
+      background:var(--pine);
+      color:var(--ivory);
       text-align:center;
       padding:22px 15px;
       font-size:0.95rem;
@@ -336,9 +349,9 @@
   @media (max-width: 768px){
   header{
     background:
-      linear-gradient(180deg, rgba(37,28,17,.28), #3f4a2c 76%),
+      linear-gradient(180deg, rgba(18,39,32,.16), var(--pine) 76%),
       url('./assets/milemundo-portada.webp') center top/100% auto no-repeat;
-    background-color:#3f4a2c;
+    background-color:var(--pine);
     min-height:100svh;
   }
       .topbar{
@@ -356,7 +369,7 @@
         padding:24px 16px;
         transform:translateY(0);
         margin-top:0;
-        background:rgba(34,24,15,0.34);
+        background:rgba(18,39,32,.94);
       }
 
       .hero h1{
@@ -520,7 +533,7 @@
       }
     }
     a:focus-visible, button:focus-visible{
-      outline:3px solid #f0dfc5;
+      outline:3px solid var(--pine);
       outline-offset:4px;
     }
     .contact-info a{
@@ -533,7 +546,7 @@
     }
     .featured-tours{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
     .tour-card{display:flex;flex-direction:column;}
-    .tour-card-photo{display:block;background:#292f20;}
+    .tour-card-photo{display:block;background:var(--sage);}
     .featured-tours .tour-card-photo img{width:100%;height:auto;aspect-ratio:16 / 10;object-fit:cover;}
     .tour-card .card-content{display:flex;flex-direction:column;flex:1;}
     .tour-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;align-items:flex-start;}
@@ -543,18 +556,23 @@
     .tour-inquiry{ margin-top:12px; }
     .tour-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;margin:24px auto;max-width:620px;}
     .tour-request[hidden], #request-fallback[hidden]{display:none;}
-    .tour-request label{display:grid;gap:6px;font-weight:bold;color:#fff5e8;min-width:0;}
+    .tour-request label{display:grid;gap:6px;font-weight:bold;color:var(--pine);min-width:0;}
     .tour-request .request-wide{grid-column:1 / -1;}
     .tour-request input,.tour-request select{
-      width:100%;min-width:0;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid #d8c3a5;
-      background:#fff8ee;color:#2d2115;font:inherit;
+      width:100%;min-width:0;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--field-line);
+      background:var(--ivory);color:var(--ink);font:inherit;
     }
     .tour-request .btn{font-family:inherit;font-size:1rem;cursor:pointer;}
-    .tour-request .btn-primary{border:2px solid transparent;background:#795735;}
-    .tour-request .btn-primary:hover{background:#68482b;}
-    .tour-request input:focus-visible,.tour-request select:focus-visible{outline:3px solid #f0dfc5;outline-offset:3px;}
+    .tour-request .btn-primary{border:2px solid transparent;}
+    .tour-request input:focus-visible,.tour-request select:focus-visible{outline:3px solid var(--pine);outline-offset:3px;}
     @media(max-width:480px){.tour-request{grid-template-columns:1fr;}}
-  </style>
+  
+    .hero .btn-primary{background:transparent;border:2px solid var(--ivory);color:var(--ivory);}
+    .hero .btn-primary:hover{background:var(--ivory);color:var(--pine);}
+    .hero .btn-secondary{background:var(--clay);border-color:var(--clay);color:var(--ivory);}
+    .hero .btn-secondary:hover{background:var(--clay-hover);border-color:var(--clay-hover);}
+    header a:focus-visible,header button:focus-visible{outline-color:var(--ivory);}
+</style>
 </head>
 <body>
 
