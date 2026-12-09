@@ -40,21 +40,13 @@
      header{
   background:
     linear-gradient(rgba(52,38,24,0.70), rgba(52,38,24,0.70)),
-    url('https://milemundo.github.io/milemundo/milemundo-banner-v2.png') center/cover no-repeat;
+    url('./assets/milemundo-portada.webp') center/cover no-repeat;
   min-height:100vh;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
 }
 
-@media (max-width:768px){
-  header{
-    background:
-      linear-gradient(rgba(52,38,24,0.72), rgba(52,38,24,0.78)),
-      url('https://milemundo.github.io/milemundo/milemundo-banner-v2.png') center top/cover no-repeat;
-    min-height:100svh;
-  }
-}
     .topbar{
       display:flex;
       justify-content:space-between;
@@ -108,7 +100,7 @@
       padding:40px 25px;
       border-radius:18px;
       box-shadow:0 8px 25px rgba(0,0,0,0.3);
-      transform:translateY(90px);
+
     }
 
     .hero h1{
@@ -325,7 +317,7 @@
       }
 
       .hero-content{
-        transform:translateY(70px);
+
       }
 
       .hero h1{
@@ -344,12 +336,11 @@
   @media (max-width: 768px){
   header{
     background:
-      linear-gradient(rgba(52,38,24,0.6), rgba(52,38,24,0.6)),
-      url('./ChatGPT Image 19 abr 2026, 09_39_35 a.m..png') center/contain no-repeat;
-
-    background-color:#3f4a2c; /* para que no se vea vacío */
+      linear-gradient(180deg, rgba(37,28,17,.28), #3f4a2c 76%),
+      url('./assets/milemundo-portada.webp') center top/100% auto no-repeat;
+    background-color:#3f4a2c;
+    min-height:100svh;
   }
-}
       .topbar{
         padding:15px 18px;
       }
@@ -364,7 +355,7 @@
         max-width:100%;
         padding:24px 16px;
         transform:translateY(0);
-        margin-top:90px;
+        margin-top:0;
         background:rgba(34,24,15,0.34);
       }
 
@@ -476,7 +467,7 @@
       }
 
       .hero-content{
-        margin-top:85px;
+
         padding:22px 14px;
       }
 
@@ -513,7 +504,7 @@
       }
 
       .hero-content{
-        margin-top:80px;
+
       }
 
       .hero h1{
@@ -528,6 +519,18 @@
         font-size:1.45rem;
       }
     }
+    a:focus-visible, button:focus-visible{
+      outline:3px solid #f0dfc5;
+      outline-offset:4px;
+    }
+    .contact-info a{
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto;}
+      .btn,.lang-btn,.card{transition:none;}
+    }
   </style>
 </head>
 <body>
@@ -537,8 +540,8 @@
       <div class="logo">MILEMUNDO</div>
 
       <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLanguage('en', this)">EN</button>
-        <button class="lang-btn" onclick="setLanguage('es', this)">ES</button>
+        <button class="lang-btn active" type="button" aria-label="English" aria-pressed="true" onclick="setLanguage('en', this)">EN</button>
+        <button class="lang-btn" type="button" aria-label="Español" aria-pressed="false" onclick="setLanguage('es', this)">ES</button>
       </div>
     </div>
 
@@ -560,8 +563,8 @@
              data-es="Ver Tours">View Tours</a>
 
           <a href="#contact" class="btn btn-secondary"
-             data-en="Book Now"
-             data-es="Reservar Ahora">Book Now</a>
+             data-en="Check Availability"
+             data-es="Consultar disponibilidad">Check Availability</a>
         </div>
       </div>
     </div>
@@ -582,7 +585,7 @@
       </p>
 
       <div class="about-box">
-        <img src="./gran canon.jpg" alt="Gran Canon">
+        <img src="./assets/gran-canon.webp" loading="lazy" decoding="async" alt="Grand Canyon" data-alt-en="Grand Canyon" data-alt-es="Gran Cañón">
 
         <div class="about-text">
           <h2 data-en="Grand Canyon Experience"
@@ -603,7 +606,7 @@
       </div>
 
       <div class="about-box" style="margin-top:50px;">
-        <img src="./ChatGPT Image 19 abr 2026, 05_53_59 a.m..png" alt="Hoover Dam">
+        <img src="./assets/presa-hoover.webp" loading="lazy" decoding="async" alt="Hoover Dam" data-alt-en="Hoover Dam" data-alt-es="Presa Hoover">
 
         <div class="about-text">
           <h2 data-en="Hoover Dam Tour"
@@ -625,7 +628,7 @@
 
       <div class="cards" style="margin-top:50px;">
         <div class="card">
-          <img src="https://images.unsplash.com/photo-1517498327491-f903e1e281cd?auto=format&fit=crop&w=1200&q=80" alt="Las Vegas Hotel Experience">
+          <img src="https://images.unsplash.com/photo-1517498327491-f903e1e281cd?auto=format&fit=crop&w=1200&q=80" alt="Las Vegas Hotel Experience" loading="lazy" decoding="async">
           <div class="card-content">
             <h3 data-en="Las Vegas Hotel Experience"
                 data-es="Experiencia por Hoteles de Las Vegas">
@@ -644,7 +647,7 @@
         </div>
 
         <div class="card">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Custom Adventure">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Custom Adventure" loading="lazy" decoding="async">
           <div class="card-content">
             <h3 data-en="Custom Private Adventure"
                 data-es="Aventura Privada Personalizada">
@@ -668,7 +671,7 @@
   <section class="about">
     <div class="container">
       <div class="about-box">
-        <img src="./milemundo-logo.png" alt="Milemundo Logo">
+        <img src="./assets/milemundo-logo.webp" loading="lazy" decoding="async" alt="Milemundo Logo">
 
         <div class="about-text">
           <h2 data-en="Why Choose Milemundo?"
@@ -722,14 +725,21 @@
           Ready to plan your next Las Vegas adventure? Contact us today and let us create the perfect experience for you.
         </p>
 
-        <p class="contact-info">Phone / WhatsApp: +1 (702) 665-9598</p>
-        <p class="contact-info">Email: tours@milemundo.com</p>
+        <p data-en="Your tour is confirmed only after we reply."
+           data-es="Tu tour se confirma cuando te respondamos.">
+          Your tour is confirmed only after we reply.
+        </p>
 
-        <a href="mailto:info@milemundo.com" class="btn btn-primary" style="margin-top:18px;"
-           data-en="Send Email"
-           data-es="Enviar Correo">
-          Send Email
-        </a>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://wa.me/17026659598?text=Hi%2C%20Milemundo.%20I%20would%20like%20to%20check%20availability.%20Tour%3A%20__.%20Date%3A%20__.%20Group%20size%3A%20__.%20Hotel%20or%20area%3A%20__."
+             data-href-en="https://wa.me/17026659598?text=Hi%2C%20Milemundo.%20I%20would%20like%20to%20check%20availability.%20Tour%3A%20__.%20Date%3A%20__.%20Group%20size%3A%20__.%20Hotel%20or%20area%3A%20__."
+             data-href-es="https://wa.me/17026659598?text=Hola%2C%20Milemundo.%20Quisiera%20consultar%20disponibilidad.%20Tour%3A%20__.%20Fecha%3A%20__.%20Personas%3A%20__.%20Hotel%20o%20zona%3A%20__."
+             data-en="Ask on WhatsApp" data-es="Consultar por WhatsApp">Ask on WhatsApp</a>
+          <a href="mailto:tours@milemundo.com" class="btn btn-secondary"
+             data-en="Send Email" data-es="Enviar correo">Send Email</a>
+        </div>
+        <p class="contact-info"><a href="tel:+17026659598">+1 (702) 665-9598</a> ·
+          <a href="mailto:tours@milemundo.com">tours@milemundo.com</a></p>
       </div>
     </div>
   </section>
@@ -748,18 +758,27 @@
         el.textContent = el.getAttribute('data-' + lang);
       });
 
+      document.querySelectorAll('[data-href-' + lang + ']').forEach(el => {
+        el.href = el.getAttribute('data-href-' + lang);
+      });
+      document.querySelectorAll('[data-alt-' + lang + ']').forEach(el => {
+        el.alt = el.getAttribute('data-alt-' + lang);
+      });
       document.documentElement.lang = lang;
 
       document.querySelectorAll('.lang-btn').forEach(button => {
         button.classList.remove('active');
+        button.setAttribute('aria-pressed', 'false');
       });
 
       btn.classList.add('active');
-      localStorage.setItem('milemundo_lang', lang);
+      btn.setAttribute('aria-pressed', 'true');
+      try { localStorage.setItem('milemundo_lang', lang); } catch {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedLang = localStorage.getItem('milemundo_lang') || 'en';
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('milemundo_lang') || 'en'; } catch {}
       const buttons = document.querySelectorAll('.lang-btn');
 
       if(savedLang === 'es'){
