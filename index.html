@@ -51,43 +51,10 @@
 
      
 
-    .topbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:20px 30px;
-      background:var(--pine);
-      backdrop-filter:blur(4px);
-    }
 
-    .logo{
-      font-size:2rem;
-      font-weight:bold;
-      letter-spacing:2px;
-      color:var(--ivory);
-    }
 
-    .lang-switch{
-      display:flex;
-      gap:10px;
-    }
 
-    .lang-btn{
-      border:1px solid var(--ivory);
-      background:transparent;
-      color:var(--ivory);
-      padding:10px 16px;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:bold;
-      transition:0.3s;
-    }
 
-    .lang-btn:hover,
-    .lang-btn.active{
-      background:var(--ivory);
-      color:var(--pine);
-    }
 
 
 
@@ -301,9 +268,6 @@
     }
 
   @media (max-width: 768px){
-      .topbar{
-        padding:15px 18px;
-      }
 
 
 
@@ -381,24 +345,9 @@
     }
 
     @media (max-width: 600px){
-      .topbar{
-        flex-direction:column;
-        gap:12px;
-      }
 
-      .logo{
-        font-size:1.6rem;
-        text-align:center;
-      }
 
-      .lang-switch{
-        width:100%;
-        justify-content:center;
-      }
 
-      .lang-btn{
-        padding:10px 14px;
-      }
 
 
 
@@ -428,9 +377,6 @@
 
 
 
-      .logo{
-        font-size:1.45rem;
-      }
     }
     a:focus-visible, button:focus-visible{
       outline:3px solid var(--pine);
@@ -471,16 +417,16 @@
 
     .hero-image{
       margin:0;
-      padding:clamp(14px,2.3vw,28px) clamp(12px,4vw,32px) 0;
+      padding:0 var(--banner-gutter);
       display:grid;
       grid-template-columns:minmax(0,1fr);
       justify-items:center;
       background:var(--sand);
     }
     .hero-image img{
-      width:min(100%,1480px);
-      height:clamp(230px,47vh,510px);
-      height:clamp(230px,47svh,510px);
+      width:min(100%,1600px);
+      height:clamp(240px,55vh,560px);
+      height:clamp(240px,55svh,560px);
       object-fit:cover;
       object-position:center 46%;
       border-radius:clamp(9px,2vw,18px);
@@ -489,7 +435,7 @@
     .hero{
       background:var(--sand);
       text-align:center;
-      padding:clamp(22px,3.75vw,46px) 18px clamp(26px,4vw,50px);
+      padding:clamp(20px,3.2vw,38px) 18px clamp(26px,4vw,50px);
       border-bottom:1px solid var(--line);
     }
     .hero-content{max-width:760px;margin:0 auto;}
@@ -500,7 +446,6 @@
       margin:0 0 10px;
     }
     .hero p{color:var(--ink);margin:0 auto 20px;max-width:58ch;font-size:clamp(1rem,1.45vw,1.15rem);}
-    header .topbar button:focus-visible{outline-color:var(--ivory);}
     .hero a:focus-visible{outline-color:var(--pine);}
     @media(max-width:760px){
       .hero-image img{width:100%;height:auto;aspect-ratio:16 / 10;object-position:center 48%;}
@@ -509,15 +454,30 @@
       .hero .hero-buttons{gap:9px;}
       .hero .btn{padding:10px 14px;}
     }
+
+    :root{--banner-gutter:clamp(8px,1.8vw,24px);}
+    .hero-language{
+      display:flex;
+      justify-content:center;
+      padding:6px var(--banner-gutter) 7px;
+      background:var(--sand);
+    }
+    .hero-language .lang-switch{width:min(100%,1600px);display:flex;justify-content:flex-end;gap:6px;}
+    .hero-language .lang-btn{
+      display:inline-grid;place-items:center;min-width:44px;min-height:40px;
+      border:1px solid var(--pine);background:transparent;color:var(--pine);
+      border-radius:8px;padding:4px 9px;font:700 .82rem/1 Arial,sans-serif;cursor:pointer;
+    }
+    .hero-language .lang-btn:is(:hover,[aria-pressed="true"]){background:var(--pine);color:var(--ivory);}
+    .hero-language .lang-btn:focus-visible{outline:3px solid var(--clay);outline-offset:2px;}
+    @media(max-width:480px){.hero-language .lang-btn{min-height:44px;}}
 </style>
   <script defer src="./assets/asesor-tours.js"></script>
 </head>
 <body>
 
   <header>
-    <div class="topbar">
-      <div class="logo">MILEMUNDO</div>
-
+    <div class="hero-language">
       <div class="lang-switch">
         <button class="lang-btn active" type="button" aria-label="English" aria-pressed="true" onclick="setLanguage('en', this)">EN</button>
         <button class="lang-btn" type="button" aria-label="Español" aria-pressed="false" onclick="setLanguage('es', this)">ES</button>
