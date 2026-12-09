@@ -531,7 +531,16 @@
       html{scroll-behavior:auto;}
       .btn,.lang-btn,.card{transition:none;}
     }
-    .catalog-more{ margin-top:32px; }
+    .featured-tours{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
+    .tour-card{display:flex;flex-direction:column;}
+    .tour-card-photo{display:block;background:#292f20;}
+    .featured-tours .tour-card-photo img{width:100%;height:auto;aspect-ratio:16 / 10;object-fit:cover;}
+    .tour-card .card-content{display:flex;flex-direction:column;flex:1;}
+    .tour-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;align-items:flex-start;}
+    .tour-card-actions .btn{font-size:.95rem;padding:9px 13px;}
+    .extra-tours-title{margin-top:50px;}
+    @media(max-width:680px){.featured-tours{grid-template-columns:1fr;}}
+
     .tour-inquiry{ margin-top:12px; }
     .tour-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;margin:24px auto;max-width:620px;}
     .tour-request[hidden], #request-fallback[hidden]{display:none;}
@@ -599,55 +608,65 @@
         Choose one of our most requested experiences or contact us for a fully personalized adventure.
       </p>
 
-      <div class="about-box">
-        <img src="./assets/gran-canon.webp" loading="lazy" decoding="async" alt="Grand Canyon" data-alt-en="Grand Canyon" data-alt-es="Gran Cañón">
+      <div class="cards featured-tours">
+<article class="card tour-card">
+          <a class="tour-card-photo" href="./tours/gran-canon/"><img src="./assets/gran-canon.webp" width="815" height="575" alt="Panoramic view of the Grand Canyon" data-alt-en="Panoramic view of the Grand Canyon" data-alt-es="Vista panorámica del Gran Cañón" loading="lazy" decoding="async"></a>
+          <div class="card-content">
+            <h3 data-en="Grand Canyon" data-es="Gran Cañón">Grand Canyon</h3>
+            <p data-en="Explore the scenery of Grand Canyon National Park in Arizona." data-es="Conoce los paisajes del Parque Nacional del Gran Cañón en Arizona.">Explore the scenery of Grand Canyon National Park in Arizona.</p>
+            <div class="tour-card-actions">
+              <a href="./tours/gran-canon/" class="btn btn-secondary" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+              <a href="#contact" class="btn btn-primary" data-tour="grand-canyon" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+            </div>
+          </div>
+        </article>
+<article class="card tour-card">
+          <a class="tour-card-photo" href="./tours/hoover-dam-seven-magic-mountains-red-rock/"><img src="./assets/tour-fotos/hoover-presa.jpg" width="720" height="900" alt="Hoover Dam viewed from above" data-alt-en="Hoover Dam viewed from above" data-alt-es="La Presa Hoover vista desde arriba" loading="lazy" decoding="async"></a>
+          <div class="card-content">
+            <h3 data-en="Hoover Dam + Seven Magic Mountains + Red Rock" data-es="Presa Hoover + Seven Magic Mountains + Red Rock">Hoover Dam + Seven Magic Mountains + Red Rock</h3>
+            <p data-en="Three stops on one trip from Las Vegas." data-es="Tres paradas en una excursión desde Las Vegas.">Three stops on one trip from Las Vegas.</p>
+            <div class="tour-card-actions">
+              <a href="./tours/hoover-dam-seven-magic-mountains-red-rock/" class="btn btn-secondary" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+              <a href="#contact" class="btn btn-primary" data-tour="hoover-dam" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+            </div>
+          </div>
+        </article>
+<article class="card tour-card">
+          <a class="tour-card-photo" href="./tours/antelope-canyon-horseshoe-bend/"><img src="./assets/tour-fotos/antelope-paredes.jpg" width="1440" height="878" alt="Curved sandstone walls at Antelope Canyon" data-alt-en="Curved sandstone walls at Antelope Canyon" data-alt-es="Paredes onduladas de Antelope Canyon" loading="lazy" decoding="async"></a>
+          <div class="card-content">
+            <h3 data-en="Antelope Canyon + Horseshoe Bend" data-es="Antelope Canyon + Horseshoe Bend">Antelope Canyon + Horseshoe Bend</h3>
+            <p data-en="Discover two of Arizona’s most distinctive landscapes." data-es="Descubre dos de los paisajes más singulares de Arizona.">Discover two of Arizona’s most distinctive landscapes.</p>
+            <div class="tour-card-actions">
+              <a href="./tours/antelope-canyon-horseshoe-bend/" class="btn btn-secondary" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+              <a href="#contact" class="btn btn-primary" data-tour="antelope" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+            </div>
+          </div>
+        </article>
+<article class="card tour-card">
+          <a class="tour-card-photo" href="./tours/las-vegas-nocturno/"><img src="./assets/tour-fotos/las-vegas-strip-noche.jpg" width="1180" height="738" alt="Las Vegas Strip lit up at night" data-alt-en="Las Vegas Strip lit up at night" data-alt-es="Vista del Strip de Las Vegas iluminado" loading="lazy" decoding="async"></a>
+          <div class="card-content">
+            <h3 data-en="Las Vegas Night Tour" data-es="Tour nocturno en Las Vegas">Las Vegas Night Tour</h3>
+            <p data-en="A nighttime tour with stops for photos and video." data-es="Recorrido nocturno con paradas para fotos y video.">A nighttime tour with stops for photos and video.</p>
+            <div class="tour-card-actions">
+              <a href="./tours/las-vegas-nocturno/" class="btn btn-secondary" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+              <a href="#contact" class="btn btn-primary" data-tour="night-tour" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+            </div>
+          </div>
+        </article>
+<article class="card tour-card">
 
-        <div class="about-text">
-          <h2 data-en="Grand Canyon Experience"
-              data-es="Experiencia Gran Cañón">
-            Grand Canyon Experience
-          </h2>
-
-          <p data-en="Discover one of the most breathtaking natural wonders in the world. Enjoy incredible panoramic views, desert landscapes, and unforgettable moments."
-             data-es="Descubre una de las maravillas naturales más impresionantes del mundo. Disfruta de vistas panorámicas increíbles, paisajes desérticos y momentos inolvidables.">
-            Discover one of the most breathtaking natural wonders in the world. Enjoy incredible panoramic views, desert landscapes, and unforgettable moments.
-          </p>
-
-          <p data-en="Perfect for full-day adventures, photography, and unique experiences outside Las Vegas."
-             data-es="Perfecto para aventuras de día completo, fotografía y experiencias únicas fuera de Las Vegas.">
-            Perfect for full-day adventures, photography, and unique experiences outside Las Vegas.
-          </p>
-          <a href="./tours/gran-canon/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
-          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="grand-canyon"
-               data-en="Ask about Grand Canyon" data-es="Consultar por Gran Cañón">Ask about Grand Canyon</a>
-        </div>
+          <div class="card-content">
+            <h3 data-en="Lee Canyon Trip" data-es="Excursión a Lee Canyon">Lee Canyon Trip</h3>
+            <p data-en="A mountain outing from Las Vegas. Ask about seasonal conditions." data-es="Una salida a la montaña desde Las Vegas. Consulta las condiciones de temporada.">A mountain outing from Las Vegas. Ask about seasonal conditions.</p>
+            <div class="tour-card-actions">
+              <a href="./tours/lee-canyon/" class="btn btn-secondary" data-en="View tour details" data-es="Ver detalles">View tour details</a>
+              <a href="#contact" class="btn btn-primary" data-tour="lee-canyon" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
+            </div>
+          </div>
+        </article>
       </div>
-
-      <div class="about-box" style="margin-top:50px;">
-        <img src="./assets/presa-hoover.webp" loading="lazy" decoding="async" alt="Hoover Dam" data-alt-en="Hoover Dam" data-alt-es="Presa Hoover">
-
-        <div class="about-text">
-          <h2 data-en="Hoover Dam + Seven Magic Mountains + Red Rock"
-              data-es="Presa Hoover + Seven Magic Mountains + Red Rock">
-            Hoover Dam + Seven Magic Mountains + Red Rock
-          </h2>
-
-          <p data-en="Three stops on one trip from Las Vegas: Hoover Dam, the Seven Magic Mountains art installation, and the landscape of Red Rock Canyon."
-             data-es="Tres paradas en una excursión desde Las Vegas: la Presa Hoover, la instalación de arte Seven Magic Mountains y el paisaje de Red Rock Canyon.">
-            Three stops on one trip from Las Vegas: Hoover Dam, the Seven Magic Mountains art installation, and the landscape of Red Rock Canyon.
-          </p>
-
-          <p data-en="Ask about stop order, timing, and included admission before you book."
-             data-es="Consulta el orden de las paradas, la duración y las entradas incluidas antes de reservar.">
-            Ask about stop order, timing, and included admission before you book.
-          </p>
-          <a href="./tours/hoover-dam-seven-magic-mountains-red-rock/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
-          <a class="btn btn-secondary tour-inquiry" href="#contact" data-tour="hoover-dam"
-               data-en="Ask about Hoover Dam" data-es="Consultar por Presa Hoover">Ask about Hoover Dam</a>
-        </div>
-      </div>
-
-      <div class="cards" style="margin-top:50px;">
+      <h2 class="section-title extra-tours-title" data-en="More ways to explore" data-es="Más formas de explorar">More ways to explore</h2>
+      <div class="cards" style="margin-top:16px;">
         <div class="card">
           <img src="https://images.unsplash.com/photo-1517498327491-f903e1e281cd?auto=format&fit=crop&w=1200&q=80" alt="Las Vegas Hotel Experience" loading="lazy" decoding="async">
           <div class="card-content">
@@ -689,26 +708,6 @@
                data-en="Ask about a custom trip" data-es="Consultar por un tour a medida">Ask about a custom trip</a>
           </div>
         </div>
-      </div>
-      <div class="cards catalog-more">
-        <article class="card"><div class="card-content">
-          <h3  data-en="Antelope Canyon + Horseshoe Bend" data-es="Antelope Canyon + Horseshoe Bend">Antelope Canyon + Horseshoe Bend</h3>
-          <p  data-en="A trip combining two Arizona landmarks: Antelope Canyon and the Horseshoe Bend overlook." data-es="Una excursión que reúne dos paisajes de Arizona: Antelope Canyon y el mirador de Horseshoe Bend.">A trip combining two Arizona landmarks: Antelope Canyon and the Horseshoe Bend overlook.</p>
-          <a href="./tours/antelope-canyon-horseshoe-bend/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
-          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="antelope" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
-        </div></article>
-        <article class="card"><div class="card-content">
-          <h3  data-en="Lee Canyon Trip" data-es="Excursión a Lee Canyon">Lee Canyon Trip</h3>
-          <p  data-en="A mountain outing for visitors interested in snow and the scenery at Lee Canyon." data-es="Una salida a la montaña para quienes disfrutan de la nieve y del paisaje de Lee Canyon.">A mountain outing for visitors interested in snow and the scenery at Lee Canyon.</p>
-          <a href="./tours/lee-canyon/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
-          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="lee-canyon" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
-        </div></article>
-        <article class="card"><div class="card-content">
-          <h3  data-en="Las Vegas Night Tour" data-es="Tour nocturno en Las Vegas">Las Vegas Night Tour</h3>
-          <p  data-en="A nighttime tour of iconic Las Vegas hotels and landmarks, with stops for photos and video." data-es="Recorrido nocturno por hoteles y lugares emblemáticos de Las Vegas, con paradas para fotos y video.">A nighttime tour of iconic Las Vegas hotels and landmarks, with stops for photos and video.</p>
-          <a href="./tours/las-vegas-nocturno/" class="btn btn-secondary tour-inquiry" data-en="View tour details" data-es="Ver detalles">View tour details</a>
-          <a href="#contact" class="btn btn-secondary tour-inquiry" data-tour="night-tour" data-en="Check availability" data-es="Consultar disponibilidad">Check availability</a>
-        </div></article>
       </div>
     </div>
   </section>
