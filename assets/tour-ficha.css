@@ -111,3 +111,27 @@ body :is(a,button,summary):focus-visible{outline-color:#ABF3FF;}
 .viewer-credits{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}
 .viewer-credits a{color:var(--aurora-cyan)}
 @media(max-width:460px){.tour-facts dl{grid-template-columns:1fr}.tour-fast-fields{grid-template-columns:1fr}}
+
+
+.tour-reviews{margin-top:2rem}
+.tour-review-status{color:var(--aurora-sub);padding:.85rem 1rem;background:#131C37;border:1px solid var(--aurora-line);border-radius:.7rem}
+.tour-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.7rem;margin:.85rem 0}
+.tour-review-card{min-width:0;background:#161D37;border:1px solid var(--aurora-line);border-radius:.7rem;padding:.85rem;overflow-wrap:anywhere}
+.tour-review-card h3,.tour-review-card p{margin:.15rem 0 .42rem}
+.tour-review-score{color:var(--aurora-gold)}
+.tour-review-details summary{font-weight:800;cursor:pointer;color:var(--aurora-cyan);padding:.65rem 0}
+.tour-review-form{display:grid;gap:.7rem;max-width:42rem}
+.tour-review-form label{display:grid;gap:.3rem;font-weight:700}
+.tour-review-form :is(input[type=text],textarea){width:100%;min-width:0;border:1px solid var(--aurora-line);border-radius:.55rem;background:#141E3A;color:var(--aurora-ink);font:inherit;padding:.55rem .7rem}
+.tour-review-form textarea{resize:vertical}
+.tour-review-form fieldset{min-width:0;margin:0;padding:.5rem;border:1px solid var(--aurora-line);border-radius:.55rem}
+.tour-review-form legend{font-weight:750}
+.tour-review-ratings{display:flex;flex-wrap:wrap;gap:.38rem}
+.tour-review-ratings label,.tour-review-form .tour-review-consent{display:flex;align-items:flex-start;gap:.32rem}
+.tour-review-ratings label{min-height:44px;align-items:center;padding:.35rem .52rem;border:1px solid var(--aurora-line);border-radius:.55rem;color:var(--aurora-gold);cursor:pointer}
+.tour-review-ratings label:has(input:checked){background:#374764;border-color:var(--aurora-cyan)}
+.tour-review-form input:is([type=radio],[type=checkbox]){accent-color:#8AE5F6}
+.tour-review-form .tour-review-consent{font-size:.91rem;font-weight:500}
+.tour-review-consent input{margin-top:.4rem}
+.tour-review-note{margin:0;font-size:.87rem;color:var(--aurora-sub)}
+.tour-review-form .button{justify-self:start}

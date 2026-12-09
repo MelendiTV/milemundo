@@ -128,3 +128,73 @@
     opener = null;
   });
 })();
+
+
+(() => {
+  const source = document.currentScript;
+  const section = document.querySelector('.tour-reviews');
+  if (!section || !source?.src) return;
+  const slug = section.dataset.tourSlug;
+  const list = section.querySelector('.tour-review-list');
+  const form = section.querySelector('.tour-review-form');
+  const details = section.querySelector('.tour-review-details');
+  const h1 = document.querySelector('h1');
+  if (!list || !form || !details || !h1) return;
+  const fields = ['alias','rating','comment','consent'].map(name=>form.elements.namedItem(name));
+  const [alias, rating, comment, consent] = fields;
+  if (fields.some(field=>!field)) return;
+  const text = {
+    es:{waiting:'Cargando reseñas…',empty:'Todavía no hay reseñas publicadas para este tour.',error:'No se pudieron cargar las reseñas ahora.',score:n=>n+' de 5 estrellas',alias:'Escribe tu nombre o tus iniciales.',comment:'Escribe al menos 10 caracteres sobre tu experiencia.'},
+    en:{waiting:'Loading reviews…',empty:'There are no published reviews for this tour yet.',error:'Reviews could not be loaded right now.',score:n=>n+' out of 5 stars',alias:'Enter your first name or initials.',comment:'Write at least 10 characters about your experience.'}
+  };
+  let state = 'waiting', reviews = [];
+  const es = () => document.documentElement.lang === 'es';
+  const strings = () => es() ? text.es : text.en;
+  const valid = item => item && typeof item.alias==='string' && item.alias.trim().length>=1 && item.alias.trim().length<=40 && typeof item.comment==='string' && item.comment.trim().length>=10 && item.comment.trim().length<=600 && Number.isInteger(item.rating) && item.rating>=1 && item.rating<=5;
+  function render() {
+    const t = strings();
+    list.replaceChildren();
+    if (state !== 'ready' || !reviews.length) {
+      const p = document.createElement('p');
+      p.className = 'tour-review-status';
+      p.setAttribute('role','status');
+      p.textContent = t[state === 'ready' ? 'empty' : state];
+      list.append(p);
+      return;
+    }
+    for (const item of reviews) {
+      const card = document.createElement('article');
+      card.className = 'tour-review-card';
+      const name = document.createElement('h3'); name.textContent = item.alias.trim();
+      const stars = document.createElement('p'); stars.className = 'tour-review-score';
+      stars.textContent = '★'.repeat(item.rating)+'☆'.repeat(5-item.rating);
+      stars.setAttribute('aria-label',t.score(item.rating));
+      const quote = document.createElement('p'); quote.textContent = item.comment.trim();
+      card.append(name,stars,quote); list.append(card);
+    }
+  }
+  details.hidden = false;
+  for (const field of [alias,comment]) field.addEventListener('input',()=>field.setCustomValidity(''));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const t = strings(), name = alias.value.trim(), body = comment.value.trim(), stars = Number(rating.value);
+    alias.setCustomValidity(name.length<1 || name.length>40 ? t.alias : '');
+    comment.setCustomValidity(body.length<10 || body.length>600 ? t.comment : '');
+    if (!form.reportValidity() || !consent.checked || !Number.isInteger(stars) || stars<1 || stars>5) return;
+    const title = h1.textContent.trim();
+    const message = (es() ? ['Hola, Milena. Quiero dejar una reseña de mi viaje con Milemundo.','Tour: '+title,'Nombre o iniciales: '+name,'Puntuación: '+stars+'/5','Comentario: '+body,'Autorizo la publicación de mi nombre o iniciales, puntuación y comentario si verifican mi viaje.']
+      : ['Hi, Milena. I would like to share a review of my Milemundo trip.','Tour: '+title,'First name or initials: '+name,'Rating: '+stars+'/5','Comment: '+body,'I agree to publication of my name or initials, rating and comment if my trip is verified.']).join('\n');
+    location.assign('https://wa.me/17026659598?text='+encodeURIComponent(message));
+  });
+  for (const button of document.querySelectorAll('[data-lang]'))button.addEventListener('click',render);
+  render();
+  fetch(new URL('resenas-tours.json',source.src),{cache:'no-cache'})
+    .then(r => {if(!r.ok)throw new Error('reviews unavailable');return r.json();})
+    .then(data => {
+      const items = data && Object.hasOwn(data,slug) && data[slug];
+      if(!Array.isArray(items))throw new Error('review list unavailable');
+      reviews = items.filter(valid);
+      state = 'ready'; render();
+    })
+    .catch(()=>{state='error';render();});
+})();
